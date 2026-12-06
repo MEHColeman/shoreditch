@@ -1,8 +1,4 @@
-# Acceptance record
-
-Present-tense facts proven at merge time. Each section names the branch and
-PR that proved them; the full reviews live in git history under
-`docs/tasks/`.
+# The theme — acceptance
 
 ## Theme regressions fixed (`fix-theme-regressions`, PR #2, 2026-08-08)
 
