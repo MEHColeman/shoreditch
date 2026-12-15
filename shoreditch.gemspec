@@ -27,9 +27,10 @@ Gem::Specification.new do |spec|
   # source manifest publishes as a static file. `demo` and `test` are the
   # theme's own development site, `docs` and `scripts` its working notes and
   # tooling — none of them part of the gem, and the Rakefile only drives the
-  # tests, so it stays out too.
+  # tests, so it stays out too. `.docs-convert-map` records where the docs
+  # converter put each entry; it belongs with `docs`, not in the gem.
   spec.files = `git ls-files -z`.split("\x0").reject do |f|
-    f.match(%r{^(demo|test|scripts?|spec|features|docs)/|^\.git|^Rakefile$})
+    f.match(%r{^(demo|test|scripts?|spec|features|docs)/|^\.git|^\.docs-convert-map$|^Rakefile$})
   end
   spec.require_paths = ["lib"]
 

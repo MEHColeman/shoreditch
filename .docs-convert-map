@@ -1,0 +1,6 @@
+# Where each section of the old docs/acceptance.md goes (coding_agents issue #1571).
+# The project has no requirements, stories or design documents, and its three
+# acceptance sections are all about the theme, so they go to one feature.
+heading Theme regressions fixed (`fix-theme-regressions`, PR #2, 2026-08-08) -> theme
+heading Install automation exercised and hardened (`bridgetown-automation`, PR #3, 2026-08-08) -> theme
+heading Index excerpts extract by block (`fix/index-excerpt-extraction`, PR #5, 2026-08-09) -> theme

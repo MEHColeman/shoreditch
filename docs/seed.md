@@ -106,7 +106,7 @@ indefinitely. `demo/.nvmrc` pins it; nvm's global default may not.
 | `docs/seed.md` | This file — orientation |
 | GitHub issues | Outstanding work, each issue with its own context block (`task-store`) |
 | `docs/journal/` | What happened and why, one file per entry |
-| `docs/acceptance.md` | Facts proven by review at merge time |
+| `docs/system/features/` | One folder per feature (now only `theme/`), each with its requirements, stories, design and acceptance. `theme/acceptance.md` holds the facts proven by review at merge time. The whole-project documents sit directly under `docs/system/` |
 | `README.md` | Theme documentation for users |
 | `CHANGELOG.md` | What changed and what was removed, per release |
 
@@ -114,7 +114,8 @@ indefinitely. `demo/.nvmrc` pins it; nvm's global default may not.
 
 **1.1.0 is live on RubyGems** (2026-08-08) — the first published version.
 1.0.0 stays git-only: the restorations and fixes that followed it (merged via
-PR #2, reviewed against agreed criteria — see `docs/acceptance.md`) are what
+PR #2, reviewed against agreed criteria — see
+`docs/system/features/theme/acceptance.md`) are what
 1.1.0 rolls in, so the registry never serves the known-defective release.
 `bundle add shoreditch` works, proven end to end by the no-preseed automation
 exercise. `MEHColeman/blog` consumes the theme as `gem "shoreditch", "~> 1.1"`
