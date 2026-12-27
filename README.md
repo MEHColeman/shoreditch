@@ -11,6 +11,8 @@ by [@mdo](https://github.com/mdo), and was also inspired by [Flexible
 Jekyll](https://github.com/artemsheludko/flexible-jekyll) by Artem Sheludko.
 Both are worth a look.
 
+**Stack:** Ruby 3.3 or later, a Bridgetown 2 plugin.
+
 ## Install
 
 ```

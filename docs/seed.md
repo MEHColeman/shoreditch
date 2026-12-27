@@ -7,6 +7,9 @@ Agent-facing orientation. Read this before exploring.
 **Shoreditch**, a two-column Bridgetown theme for technical blogging,
 distributed as a gem-based plugin. Public, MIT.
 
+**Stack:** Ruby 3.3 or later, a Bridgetown 2 plugin, with ERB, CSS and a little
+JavaScript.
+
 Repo: `MEHColeman/shoreditch`. Default branch **`master`** (not `main`).
 Demo site: shoreditch.mehcoleman.com, built from `demo/` by GitHub Pages.
 
@@ -76,6 +79,7 @@ stylesheet loads after the theme's, so overriding never requires a fork.
 | --- | --- |
 | `gem build shoreditch.gemspec` | Build the gem |
 | `bundle exec rake test` | Run the unit tests |
+| `just check` | What the check runs: the unit tests and the features. It needs the gems of `containers/check/Containerfile` |
 | `cd demo && bin/bridgetown start` | See changes — the fastest loop |
 | `cd demo && bin/bridgetown build` | Build the demo |
 | `scripts/exercise-automation.sh` | Exercise the install automation against a fresh site |
@@ -105,8 +109,10 @@ indefinitely. `demo/.nvmrc` pins it; nvm's global default may not.
 | --- | --- |
 | `docs/seed.md` | This file — orientation |
 | GitHub issues | Outstanding work, each issue with its own context block (`task-store`) |
-| `docs/journal/` | What happened and why, one file per entry |
+| `docs/record/journal/` | What happened and why, one file per entry |
 | `docs/system/features/` | One folder per feature (now only `theme/`), each with its requirements, stories, design and acceptance. `theme/acceptance.md` holds the facts proven by review at merge time. The whole-project documents sit directly under `docs/system/` |
+| `docs/system/architecture.md`, `context.md`, `actors.md` | The parts, who it is for, and the actors |
+| `docs/backlog/goals.md` | What the project is for |
 | `README.md` | Theme documentation for users |
 | `CHANGELOG.md` | What changed and what was removed, per release |
 
@@ -149,3 +155,13 @@ no interactive stdin.
   content and layout edits hot-reload.
 - **ERB output is escaped**, so an attribute injected as a whole string arrives
   as `aria-current=&quot;page&quot;`. Interpolate the *value*, not the attribute.
+
+## Identifiers
+
+| Prefix | Defined in | Covers |
+|---|---|---|
+| `GOAL` | `docs/backlog/goals.md` | goals |
+| `REQ-F`, `REQ-U`, `REQ-N` | the `requirements.md` of a feature | functional, UI and non-functional requirements |
+| `UC`, `UC-S` | the `stories.md` of a feature | use cases and user stories |
+| `AC` | the `acceptance.md` of a feature | acceptance entries |
+| `DES` | the `design.md` of a feature | design decisions |

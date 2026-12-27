@@ -6,6 +6,6 @@
 
 ## Acceptance
 
-Present-tense facts proven at merge time. Each section names the branch and
-PR that proved them; the full reviews live in git history under
+Present-tense facts proven at merge time. Each entry names the pull request
+that proved them; the full reviews live in git history under
 `docs/tasks/`.
