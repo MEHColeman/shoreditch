@@ -23,8 +23,9 @@ The automation asks for an accent colour and a badge text, installs the gem,
 and points your posts and pages at the theme's layouts. On a fresh site it
 also retires the scaffold's starter stylesheet and layouts, which would
 otherwise override the theme — but only files that are *exactly* the untouched
-`bridgetown new` scaffold; anything you have edited is left alone with a note.
-An accent or badge answer that contains a quote, a backslash or a `#{…}` is
+`bridgetown new` scaffold; a layout or stylesheet you have edited is left alone
+with a note, and so is an existing `src/_posts/_defaults.yml`.
+An accent or badge answer that contains a double quote, a backslash or a `#{…}` is
 declined rather than written into your config, since it would otherwise land
 in generated Ruby — set those options by hand if you need such characters.
 
@@ -56,9 +57,9 @@ init :shoreditch do
 end
 ```
 
-`accent` is validated before it reaches the stylesheet — a value that is not a
-recognisable CSS colour falls back to the default rather than emitting broken
-CSS.
+`accent` takes `#` with 3 to 8 hex digits, an `rgb()` or `hsl()` call, or a
+single word. Any other value falls back to the default, so it cannot break the
+style rule. The theme does not check that the value names a real colour.
 
 ## Comments
 

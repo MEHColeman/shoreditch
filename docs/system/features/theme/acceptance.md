@@ -2,6 +2,16 @@
 
 No feature file checks these entries.
 
+## AC-4 — Settings, comments, automation and gem contents (REQ-F-3, REQ-F-5, REQ-F-6, REQ-U-6)
+
+`just check` runs the unit tests named here.
+
+- `test/test_settings.rb`: an accent that could break the style rule is replaced by the default. A value in an accepted form is kept, even when it names no colour.
+- `test/test_settings.rb`: the comments component renders only with all four Giscus values, and not on a post with `comments: false`.
+- `test/test_automation.rb` runs the automation with its Thor actions stubbed. It creates `_defaults.yml` only when there is none. It keeps an edited layout and stylesheet, and drops unsafe answers.
+- `test/test_settings.rb`: the stylesheet cuts an excerpt at three lines and flattens the block it opens with.
+- `test/test_gem_files.rb`: the built gem ships no development files.
+
 ## AC-3 — Index excerpts extract by block (REQ-U-6)
 
 Proved at pull request #5. `just check` runs the unit tests named here.
@@ -20,10 +30,6 @@ Proved at pull request #5. `just check` runs the unit tests named here.
 - The gem has a unit test suite: `bundle exec rake test` (minitest) runs
   eight excerpt cases — 8 runs, 38 assertions, 0 failures at merge — with
   fixtures rendered through the real kramdown GFM + Rouge pipeline.
-- The gemspec exclusions cover `demo/`, `test/`, `docs/`, `scripts/` and the
-  top-level `Rakefile` (the review's one finding, fixed in `e5fc930`). The
-  built gem still holds `AGENTS.md`, `CLAUDE.md`, `.project-type` and
-  `.task-backend`, which are development files.
 - The demo builds clean without the four orphaned starter files, and the
   "What's Bridgetown?" opening paragraph uses "alternative" once, in the
   source, the built post, and the built index.
@@ -55,7 +61,7 @@ Proved at pull request #3.
   1.1.0 live on RubyGems, the `EXERCISE_PRESEED=0` run passed all three answer
   paths against the real registry (2026-08-08).
 
-## AC-1 — Theme regressions fixed (REQ-F-2, REQ-F-3, REQ-U-2, REQ-N-1)
+## AC-1 — Theme regressions fixed (REQ-F-3, REQ-N-1)
 
 Proved at pull request #2.
 

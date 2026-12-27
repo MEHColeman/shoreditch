@@ -8,7 +8,7 @@
 **Todo:** issue #6 (P3, effort S)
 **Goal:** none — the repository keeps no goals file
 **Carriers:** `.github/workflows/release.yml` (new); `scripts/release-tag-check.sh` (new); the release process text in `docs/seed.md` and `README.md`; the local `gem push` fallback, which stays as documented
-**Requirements:** REQ-F-1, REQ-F-2, REQ-N-1 (new entries from the approved catalog delta; UC-1 is the new use case)
+**Requirements:** REQ-F-7, REQ-F-8, REQ-N-3 (the approved catalog delta calls them REQ-F-1, REQ-F-2 and REQ-N-1, numbers the theme now uses; UC-4 is its UC-1)
 **Planned at:** edc50dff2b2025d5921d3638bcf06e92100cf40f
 
 ## Context
@@ -28,9 +28,9 @@ No question was posted to the tracker. The issue's approved requirements already
 - `Shoreditch::VERSION` is `"1.1.0"` in `lib/shoreditch/version.rb`, one line: `  VERSION = "1.1.0"`.
 - `Rakefile` defines a `test` task over `test/test_*.rb`. `bundle exec rake test` runs it. `test/test_helper.rb` loads minitest, kramdown and rouge.
 - `.github/workflows/` holds only `demo.yml`. It uses `actions/checkout@v4`, `ruby/setup-ruby@v1` with Ruby 3.4 and `bundler-cache: true`. The release workflow reuses those versions.
-- `shoreditch.gemspec` builds `spec.files` from `git ls-files` and drops `demo`, `test`, `scripts`, `features`, `docs`, paths that start with `.git` (so `.github/`) and `Rakefile`. Other dotfiles such as `.project-type` still ship. The new workflow, script, feature file and tests are therefore all outside the gem. No gemspec change is needed for them.
+- `shoreditch.gemspec` builds `spec.files` from `git ls-files` and drops the development directories, every dotfile (so `.github/`), `Gemfile`, `justfile` and `Rakefile`. The new workflow, script, feature file and tests are therefore all outside the gem, and `test/test_gem_files.rb` checks that. No gemspec change is needed for them.
 - There is no root `Gemfile.lock` (it is in `.gitignore`). The `Gemfile` is `gemspec` only.
-- There is no `justfile`, no `features/` directory, no `docs/requirements.md` and no `docs/stories.md`. `README.md` has no release section. The build creates the feature directory, the two catalog files and the README section.
+- `justfile` and `features/` exist. `just check` runs `rake test` and the Cucumber features in the image of `containers/check/Containerfile`. The documents live under `docs/system/`. `README.md` has no release section. The build creates `docs/system/features/publishing/` and the README section.
 - The host runs Ruby 3.1.2, and the gemspec asks for 3.3 or newer. So `bundle exec` stops with `Bundler::VersionConflict` on the host. The host has `cucumber` 10.2.0 and `minitest` 5.15.0 installed system-wide, but not `kramdown`, `rouge` or `shellcheck`. Every verification command below therefore runs without Bundler and uses only Ruby's standard library.
 - Ruled out: `rubygems/release-gem`. It runs `rake release`, which needs `bundler/gem_tasks` in the Rakefile and tries to create and push the tag. The tag already exists, because pushing it starts the run.
 - Ruled out: a GitHub deployment environment. Trusted publishing needs only the owner, repository and workflow file name. An environment adds a second setting to keep in step, with no gain for one maintainer.
@@ -40,13 +40,14 @@ No question was posted to the tracker. The issue's approved requirements already
 
 ## Registry delta
 
-- `docs/requirements.md` — created on this branch. It holds REQ-F-1, REQ-F-2 and REQ-N-1 as written in the approved catalog delta.
-- `docs/stories.md` — created on this branch. It holds UC-1 as written in the approved catalog delta.
-- `docs/design.md`, `docs/architecture.md`, `docs/context.md` — the repository keeps none of these. Unchanged.
+- `docs/system/features/publishing/requirements.md` — created on this branch. It holds REQ-F-7, REQ-F-8 and REQ-N-3, worded as in the approved catalog delta.
+- `docs/system/features/publishing/stories.md` — created on this branch. It holds UC-4, worded as the delta's UC-1.
+- `docs/system/features/README.md` and `docs/system/README.md` — list the new feature.
+- `docs/system/design.md`, `docs/system/architecture.md`, `docs/system/context.md` — unchanged.
 - `docs/seed.md` — the release-process paragraph is rewritten, and the Layout block gains the workflow, the script and `features/`.
 - `README.md` — gains a "Releasing" section under "Development".
 - `CHANGELOG.md` — "Unreleased" gains one "Added" entry for the release workflow. It changes nothing a consuming site sees, so the entry says so.
-- `docs/acceptance.md` — written on this branch as the last act before the merge, as a criteria-only entry from the criteria below.
+- `docs/system/features/publishing/acceptance.md` — written on this branch as the last act before the merge, as a criteria-only entry from the criteria below.
 
 ## Approach
 
@@ -59,10 +60,10 @@ No question was posted to the tracker. The issue's approved requirements already
    - Steps in order: `actions/checkout@v4`; `ruby/setup-ruby@v1` (Ruby 3.4, `bundler-cache: true`); a tag check step that runs `scripts/release-tag-check.sh "$TAG"` with `TAG` set from `github.ref_name` in `env:`; `bundle exec rake test`; `gem build shoreditch.gemspec`; `rubygems/configure-rubygems-credentials`; `gem push` of the built file.
    - No step sets `continue-on-error` or `if:`. A failed step stops the job before `gem push`.
    - Pin `rubygems/configure-rubygems-credentials` to a release tag. Worker runs cannot read other repositories, so the build uses the major tag `v1` from the action's documented usage and records in the progress log that the owner must confirm it. If the owner names a newer tag, the build uses that.
-5. Prove the feature file with Cucumber, run as the system `cucumber` command. The gemspec gains no dependency, so the release run does not install Cucumber. Write `features/trusted-publishing.feature` with the seven approved scenarios. Write `features/step_definitions/trusted_publishing_steps.rb` and `features/support/env.rb`. The steps use only the standard library and parse the workflow with `YAML.safe_load`, run the script through `Open3`, and read the docs. The step for the order criterion also asserts that no step before `gem push` has `continue-on-error`. That assertion closes the gap the requirements check noted in issue #18.
-6. Write `docs/requirements.md` and `docs/stories.md` from the approved catalog delta, word for word.
+5. Prove the feature file with Cucumber, run as the system `cucumber` command. The gemspec gains no dependency, so the release run does not install Cucumber. Write `features/trusted-publishing.feature` with the seven approved scenarios. Write `features/step_definitions/trusted_publishing_steps.rb`; `features/support/env.rb` already exists. The steps use only the standard library and parse the workflow with `YAML.safe_load`, run the script through `Open3`, and read the docs. The step for the order criterion also asserts that no step before `gem push` has `continue-on-error`. That assertion closes the gap the requirements check noted in issue #18.
+6. Write the publishing feature's `requirements.md` and `stories.md` from the approved catalog delta, word for word apart from the IDs.
 7. Rewrite the release paragraph in `docs/seed.md`, add the "Releasing" section to `README.md`, and add the `CHANGELOG.md` entry. Both documents say: a pushed bare version tag publishes the gem through the release workflow; the trusted publisher is registered once on rubygems.org by the gem's owner (owner `MEHColeman`, repository `shoreditch`, workflow `release.yml`, no environment); the local `gem push` stays the fallback and still needs the one-time password.
-8. Write the `docs/acceptance.md` entry as the last act before the merge.
+8. Write the publishing feature's `acceptance.md` entry as the last act before the merge.
 
 ### What could go wrong
 
@@ -70,12 +71,12 @@ No question was posted to the tracker. The issue's approved requirements already
 - Edge cases for the script. No argument: exit 2 with a usage line. Empty tag: exit 1, since it differs from the version. A tag with a `v` prefix, or the right version with trailing text: exit 1. A version file that is missing, empty or has no `VERSION` line: exit 2 and no comparison. A file with two `VERSION` lines: the first is used. A file with Windows line endings: the carriage return is stripped before the compare. A tag with a newline cannot come from git, and an embedded newline passed by hand still fails the exact comparison. Each case has a unit test.
 - Edge cases for the workflow. A tag such as `1.2.0.rc1` or `v1.2.0` does not trigger the workflow. A tag on a commit whose version file differs fails at the tag check. A pre-existing version on RubyGems makes `gem push` fail loudly, which is the intended result.
 - Where it runs. The workflow runs on GitHub's `ubuntu-latest` runner only. The script and tests also run on the maintainer's host. The host has Ruby 3.1, so the host cannot run the gem's tests through Bundler. The script test and the feature steps need only Ruby's standard library, `sed` and the system `cucumber`, so they run on the host. The registration on rubygems.org and the first real release cannot be done by a branch or by the worker. They are verification items for the owner.
-- Other places that state the behaviour. `docs/seed.md` (release paragraph and Layout block), `README.md` (new section), `CHANGELOG.md`, `docs/acceptance.md`, and the new `docs/requirements.md` and `docs/stories.md`. `git grep -n 'gem push'` is run at build time to find any further mention.
+- Other places that state the behaviour. `docs/seed.md` (release paragraph and Layout block), `README.md` (new section), `CHANGELOG.md`, and the publishing feature's three documents. `git grep -n 'gem push'` is run at build time to find any further mention.
 - Criteria that pass on the default tip. Each of the seven scenarios needs a file or entry that master lacks, so each fails before the change.
 - Existing mechanism. `git grep -n 'release\|gem push'` shows only the prose in `docs/seed.md` and the journal. No release script or workflow exists. `gh pr list --search release` shows no open pull request on the subject.
 - Supply chain. The credentials action runs with `id-token: write`. It is pinned to a release tag, and the permission is granted to the one job, not to the workflow.
 
-No acceptance criterion was added at planning. The seven below are the approved snapshot, carried verbatim. The standing "living set" scenario from the template is not added, because the repository has no `living-set-check` command.
+No acceptance criterion was added at planning. The seven below are the approved snapshot. Only the last one is changed, to the new paths and IDs. The standing "living set" scenario from the template is not added, because the repository has no `living-set-check` command.
 
 ## Acceptance criteria
 
@@ -119,20 +120,20 @@ Feature file: `features/trusted-publishing.feature`
   And it keeps the local `gem push` as the fallback
 
 - [ ] **Scenario: The catalog holds the approved entries**
-  Given `docs/requirements.md` and `docs/stories.md` on the branch
+  Given `docs/system/features/publishing/requirements.md` and `stories.md` on the branch
   When they are read
-  Then they hold REQ-F-1, REQ-F-2, REQ-N-1 and UC-1 as written in the catalog delta
+  Then they hold REQ-F-7, REQ-F-8, REQ-N-3 and UC-4, worded as in the catalog delta
 
 ## Verification
 
-Targeted commands, each with a timeout:
+Targeted commands:
 
 ```
-timeout 300 cucumber features/trusted-publishing.feature   # 7 scenarios, all passed (system cucumber, no Bundler)
-timeout 300 ruby test/test_release_tag_check.rb            # the script's edge cases pass (minitest only)
-timeout 120 scripts/release-tag-check.sh 1.1.0             # exit 0 at version 1.1.0
-timeout 120 scripts/release-tag-check.sh v1.1.0; echo $?   # prints tag and version, exit 1
-timeout 60 sh -n scripts/release-tag-check.sh              # the script parses
+cucumber features/trusted-publishing.feature   # 7 scenarios, all passed (system cucumber, no Bundler)
+ruby test/test_release_tag_check.rb            # the script's edge cases pass (minitest only)
+scripts/release-tag-check.sh 1.1.0             # exit 0 at version 1.1.0
+scripts/release-tag-check.sh v1.1.0; echo $?   # prints tag and version, exit 1
+sh -n scripts/release-tag-check.sh              # the script parses
 ```
 
 `bundle exec rake test` and `shellcheck` do not run on the worker host. The release workflow runs `bundle exec rake test` on Ruby 3.4 for each tag. The owner may run `shellcheck` where it is installed. Neither is a gate for this plan.
@@ -140,7 +141,7 @@ timeout 60 sh -n scripts/release-tag-check.sh              # the script parses
 Checks a branch cannot observe. These belong to the owner and are reported, not ticked:
 
 - The trusted publisher is registered once on rubygems.org, in the gem's settings, with owner `MEHColeman`, repository `shoreditch`, workflow `release.yml` and no environment. Only the gem's owner can do it.
-- `gh secret list` on the repository shows no RubyGems key. This covers REQ-N-1 for repository secrets.
+- `gh secret list` on the repository shows no RubyGems key. This covers REQ-N-3 for repository secrets.
 - The first real release pushes a bare tag, the workflow run goes green, and the new version appears on rubygems.org.
 
 Standing check: every document named in the registry delta is updated on this branch, and `git grep -n 'gem push'` shows no sentence that still calls the local push the only route.

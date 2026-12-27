@@ -56,6 +56,10 @@ Rakefile, test/         Unit tests for the pure logic (minitest; currently the
                         excerpt cases). Excluded from the gem.
 demo/                   A Bridgetown site consuming the theme from ..
                         Published to GitHub Pages. Excluded from the gem.
+features/, justfile     `just check` runs the unit tests and the Cucumber
+                        features. Excluded from the gem.
+containers/check/       The image the check service runs `just check` in.
+                        Excluded from the gem.
 ```
 
 ## How the frontend reaches a consuming site
