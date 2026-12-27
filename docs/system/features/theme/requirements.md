@@ -20,5 +20,5 @@
 
 ## Non-functional
 
-- **REQ-N-1** (must) — The theme makes no request to another site, except to Giscus when comments are on. Serves: GOAL-1. Verified by: AC-1
-- **REQ-N-2** (must) — The gem needs Ruby 3.3 or later and Bridgetown 2. Serves: GOAL-2. Verified by: unverified
+- **REQ-N-1** (must) — The theme makes no request to another site, except to Giscus when comments are on. Serves: GOAL-1. Concern: STK-2. Verified by: AC-1
+- **REQ-N-2** (must) — The gem needs Ruby 3.3 or later and Bridgetown 2. Serves: GOAL-2. Concern: STK-1. Verified by: unverified

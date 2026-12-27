@@ -43,6 +43,20 @@ C4Container
     Rel(reader, assets, "Runs in the browser")
 ```
 
+## Deployment view
+
+The theme has no server of its own.
+
+| Part | Where it runs | What starts it |
+|---|---|---|
+| The gem | RubyGems holds it. It runs on the site owner's computer or build server, while a site is built | The site owner's build |
+| The stylesheet and the script | The reader's browser, from the site that uses the theme | The reader opens a page |
+| The demo site | GitHub Pages, at shoreditch.mehcoleman.com | A push to `master` runs `.github/workflows/demo.yml` |
+| Comments, when a site turns them on | Giscus, in the reader's browser | The reader opens a post |
+| The checks | A container built from `containers/check/Containerfile` | A pushed commit |
+
+A merge puts the demo live. It does not change the gem that sites use: a release does, and `docs/system/runbook.md` gives the steps.
+
 ## Component map
 
 | Path | Holds |
