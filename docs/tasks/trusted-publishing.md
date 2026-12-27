@@ -6,7 +6,7 @@
 **PR:** none yet
 **Issue:** #6
 **Todo:** issue #6 (P3, effort S)
-**Goal:** none — the repository keeps no goals file
+**Goal:** GOAL-3
 **Carriers:** `.github/workflows/release.yml` (new); `scripts/release-tag-check.sh` (new); the release process text in `docs/seed.md` and `README.md`; the local `gem push` fallback, which stays as documented
 **Requirements:** REQ-F-7, REQ-F-8, REQ-N-3 (the approved catalog delta calls them REQ-F-1, REQ-F-2 and REQ-N-1, numbers the theme now uses; UC-4 is its UC-1)
 **Planned at:** edc50dff2b2025d5921d3638bcf06e92100cf40f
@@ -43,7 +43,7 @@ No question was posted to the tracker. The issue's approved requirements already
 - `docs/system/features/publishing/requirements.md` — created on this branch. It holds REQ-F-7, REQ-F-8 and REQ-N-3, worded as in the approved catalog delta.
 - `docs/system/features/publishing/stories.md` — created on this branch. It holds UC-4, worded as the delta's UC-1.
 - `docs/system/features/README.md` and `docs/system/README.md` — list the new feature.
-- `docs/system/design.md`, `docs/system/architecture.md`, `docs/system/context.md` — unchanged.
+- `docs/system/features/theme/design.md`, `docs/system/architecture.md`, `docs/system/context.md` — unchanged.
 - `docs/seed.md` — the release-process paragraph is rewritten, and the Layout block gains the workflow, the script and `features/`.
 - `README.md` — gains a "Releasing" section under "Development".
 - `CHANGELOG.md` — "Unreleased" gains one "Added" entry for the release workflow. It changes nothing a consuming site sees, so the entry says so.

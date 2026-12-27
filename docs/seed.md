@@ -52,8 +52,9 @@ components/shoreditch/  Ruby components with sidecar .erb templates:
 content/shoreditch/     shoreditch.css and shoreditch.js — shipped as STATIC
                         FILES through the source manifest
 bridgetown.automation.rb  For `bin/bridgetown apply`
-Rakefile, test/         Unit tests for the pure logic (minitest; currently the
-                        excerpt cases). Excluded from the gem.
+Rakefile, test/         Unit tests (minitest): the excerpt, the settings, the
+                        comments, the automation and the gem's file list.
+                        Excluded from the gem.
 demo/                   A Bridgetown site consuming the theme from ..
                         Published to GitHub Pages. Excluded from the gem.
 features/, justfile     `just check` runs the unit tests and the Cucumber

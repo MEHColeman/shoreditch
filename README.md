@@ -235,8 +235,8 @@ Ruby 3.3+ and **Node 22 or newer** — Bridgetown's esbuild configuration calls
 frontend build fails while the site itself still serves, so stylesheet changes
 silently never reach the browser. `demo/.nvmrc` pins it.
 
-The unit tests live in `test/` and cover the pure logic (currently excerpt
-extraction):
+The unit tests live in `test/`. They cover the excerpt, the settings, the
+comments, the automation and the gem's file list:
 
 ```
 bundle exec rake test
