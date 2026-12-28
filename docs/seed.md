@@ -117,6 +117,9 @@ indefinitely. `demo/.nvmrc` pins it; nvm's global default may not.
 | `docs/record/journal/` | What happened and why, one file per entry |
 | `docs/system/features/` | One folder per feature (now only `theme/`), each with its requirements, stories, design and acceptance. `theme/acceptance.md` holds the facts proven by review at merge time. The whole-project documents sit directly under `docs/system/` |
 | `docs/system/architecture.md`, `context.md`, `actors.md` | The parts, who it is for, and the actors |
+| `docs/system/business/` | The charter, drivers, stakeholders, scope and strategy |
+| `docs/system/runbook.md` | How to install, release and roll back |
+| `docs/record/test-results.md` | Each acceptance entry and the test that covers it |
 | `docs/backlog/goals.md` | What the project is for |
 | `README.md` | Theme documentation for users |
 | `CHANGELOG.md` | What changed and what was removed, per release |
@@ -170,3 +173,4 @@ no interactive stdin.
 | `UC`, `UC-S` | the `stories.md` of a feature | use cases and user stories |
 | `AC` | the `acceptance.md` of a feature | acceptance entries |
 | `DES` | the `design.md` of a feature | design decisions |
+| `DRV`, `STK`, `SCOPE`, `STRAT` | `docs/system/business/` | drivers, stakeholders, scope and strategy |
