@@ -14,7 +14,7 @@ What the theme does and does not do. [fact: README.md]
 ## Out
 
 - **SCOPE-7** (out) — An update in place from the Jekyll version, 0.9.0. Version 1.0.0 is a rewrite. [fact: CHANGELOG.md, 1.0.0]
-- **SCOPE-8** (out) — Visitor counts and advertising. A site adds its own. [fact: CHANGELOG.md, 1.0.0]
+- **SCOPE-8** (out) — Visitor counts. A site adds its own. [fact: CHANGELOG.md, 1.0.0]
 - **SCOPE-9** (out) — Any comment provider but Giscus. A site can replace that one part. [fact: README.md, "Comments"]
 - **SCOPE-10** (out) — Hosting a site, or writing its content. [judgement]
 - **SCOPE-11** (out) — Other site builders. [judgement]

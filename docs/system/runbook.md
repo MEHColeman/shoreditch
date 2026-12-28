@@ -14,7 +14,7 @@ To update, run `bundle update shoreditch`.
 
 1. Install Ruby 3.3 or later and Node 22 or later.
 2. In `demo/`, run `bundle install`, then `npm ci`, then `bin/bridgetown start`.
-3. Run `bundle exec rake test` in the top folder.
+3. In the top folder, run `bundle install`, then `bundle exec rake test`.
 
 ## Put the demo site live
 
