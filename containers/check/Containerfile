@@ -1,0 +1,76 @@
+# shoreditch — the check image.
+#
+# The check service builds this file from each pushed head and runs
+# `just check` in the result, with no network. So everything the check needs is
+# installed here: Ruby, just, git, Bridgetown with what it brings (kramdown and
+# Rouge), Minitest, Rake and Cucumber.
+#
+# The root Gemfile.lock is not committed, because this is a gem, so the gems
+# are named here. The first stage holds the compiler that builds them.
+#
+# This file must have no flag on a RUN or FROM, no ADD from a URL, and a full
+# version tag on its base image. The base image is named by its digest
+# (ruby:3.4.13-slim-bookworm), and every gem with its version, dependencies
+# first. Change them together.
+
+FROM docker.io/library/ruby@sha256:1485de241ece6ca3bab3b2c89c5ada167037b49c2e0ffa69e444bd2edba9c97c AS build
+
+RUN set -eu; \
+    apt-get update; \
+    apt-get install --no-install-recommends -y build-essential ca-certificates curl; \
+    rm -rf /var/lib/apt/lists/*
+
+# just 1.58.0, checked against a SHA-384 of each tarball written in this file.
+RUN set -eu; \
+    JUST_VERSION=1.58.0; \
+    case "$(uname -m)" in \
+      x86_64) just_arch=x86_64; \
+        just_sha384=3fb43bb190898bb07ecb0d326e80ac51c6e61c6bbf693f126d83d017d23ad04b439ea853e436ff5bde5531204f2aca25 ;; \
+      aarch64) just_arch=aarch64; \
+        just_sha384=c5fb6d5fdc16e1fbdd33e9f5b1312d45c2fbb976913d91370d153df64c6b01646bc573bbfdde5114a84d2ffc8c1a3852 ;; \
+      *) echo "check image: no just build for $(uname -m)" >&2; exit 1 ;; \
+    esac; \
+    just_tar="just-${JUST_VERSION}-${just_arch}-unknown-linux-musl.tar.gz"; \
+    cd /tmp; \
+    curl -fsSL --retry 3 -o "$just_tar" \
+      "https://github.com/casey/just/releases/download/${JUST_VERSION}/${just_tar}"; \
+    echo "${just_sha384}  ${just_tar}" | sha384sum -c -; \
+    mkdir just-x; \
+    tar -xzf "$just_tar" -C just-x; \
+    install -m 0755 just-x/just /usr/local/bin/just
+
+RUN set -eu; \
+    gem install --no-document --ignore-dependencies \
+      public_suffix:7.1.0 addressable:2.10.0 amazing_print:1.8.1 \
+      base64:0.3.0 bigdecimal:4.1.4 dry-inflector:1.3.1 \
+      hash_with_dot_access:2.2.0 inclusive:1.1.0 zeitwerk:2.8.3 \
+      bridgetown-foundation:2.2.2 erubi:1.13.1 faraday-net_http:3.5.0 \
+      faraday:2.17.0 faraday-follow_redirects:0.5.0 freyia:0.6.2 \
+      concurrent-ruby:1.3.8 i18n:1.15.2 kramdown:2.6.1 \
+      kramdown-parser-gfm:1.1.0 liquid:5.4.0 rb-fsevent:0.11.2 ffi:1.17.4 \
+      rb-inotify:0.11.1 listen:3.10.1 rack:3.2.9 rackup:2.3.1 rake:13.4.2 \
+      roda:3.111.0 rouge:4.7.0 fiber-annotation:0.2.0 fiber-storage:1.0.1 \
+      fiber-local:1.1.0 console:1.38.0 mapping:1.1.3 samovar:2.4.1 \
+      tilt:2.10.0 serbea:2.4.1 signalize:1.3.1 streamlined:0.6.2 \
+      bridgetown-core:2.2.2 bridgetown-builder:2.2.2 \
+      bridgetown-paginate:2.2.2 bridgetown:2.2.2 builder:3.3.0 \
+      cucumber-ci-environment:11.0.0 cucumber-messages:32.3.1 \
+      cucumber-gherkin:39.1.0 cucumber-tag-expressions:8.1.0 \
+      cucumber-core:16.2.0 cucumber-cucumber-expressions:19.0.1 \
+      cucumber-html-formatter:22.3.0 diff-lcs:1.6.2 mini_mime:1.1.5 \
+      multi_test:1.1.0 memoist3:1.0.0 sys-uname:1.5.1 cucumber:10.2.0 \
+      minitest:5.27.0; \
+    rm -rf /usr/local/bundle/cache
+
+FROM docker.io/library/ruby@sha256:1485de241ece6ca3bab3b2c89c5ada167037b49c2e0ffa69e444bd2edba9c97c
+
+# git: the gemspec and the document check ask it about files.
+RUN set -eu; \
+    apt-get update; \
+    apt-get install --no-install-recommends -y git; \
+    rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /usr/local/bin/just /usr/local/bin/just
+COPY --from=build /usr/local/bundle /usr/local/bundle
+
+RUN chmod -R a+rX /usr/local/bundle

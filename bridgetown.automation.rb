@@ -251,10 +251,18 @@ end
 # Posts and pages need to reference the theme's layouts. A site that already
 # has its own layouts keeps them; these defaults only apply where there is
 # nothing already.
-create_file "src/_posts/_defaults.yml", force: false do
-  <<~YAML
-    layout: shoreditch/post
-  YAML
+# `create_file` asks before it replaces a file, and the default answer is yes.
+# So an existing file is never handed to it.
+post_defaults = "src/_posts/_defaults.yml"
+if File.exist?(post_defaults)
+  say "Left #{post_defaults} alone. Set `layout: shoreditch/post` there " \
+      "for posts to use the theme.", :yellow
+else
+  create_file post_defaults do
+    <<~YAML
+      layout: shoreditch/post
+    YAML
+  end
 end
 
 say <<~TEXT, :green

@@ -17,6 +17,10 @@
   `<!--more-->` marker still wins, and a marker placed mid-paragraph now
   yields closed tags too.
 
+- **The install automation keeps an existing `src/_posts/_defaults.yml`.** It
+  could replace one the site owner had written.
+- **The gem ships no development files.**
+
 ### Added
 
 - **A unit test suite**: `bundle exec rake test`, minitest, seeded with the
